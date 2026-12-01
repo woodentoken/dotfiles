@@ -225,3 +225,4 @@ fi
 # Sourced last: deja wraps every ZLE widget and must load after anything that
 # defines one.
 source ~/.zshrc.plugins
+export PATH="$HOME/.local/dart-sass:$PATH"
