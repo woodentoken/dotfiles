@@ -54,6 +54,12 @@ export NNN_OPENER="$HOME/.config/nnn/open.sh"
 export PYTHONBREAKPOINT="ipdb.set_trace"
 export PYTHONSTARTUP="$HOME/.config/python/.pythonrc.py"
 export NVM_DIR="$HOME/.nvm"
+#
+# Put the newest installed node on PATH without loading nvm
+_nvm_node=( $NVM_DIR/versions/node/*(N/nOn[1]) )
+[[ -n $_nvm_node ]] && path=( $_nvm_node/bin $path )
+unset _nvm_node
+
 # Stop nvim blocking startup on an OSC 11 query (up to 100ms when the terminal or
 # multiplexer doesn't answer) just to guess light/dark 'background'. The colorscheme
 # is dark (the default), and truecolor comes from COLORTERM. See :h 'ttyfast'.

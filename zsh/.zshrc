@@ -95,10 +95,6 @@ lazy_nvm() {
 
 # Create light placeholders that instantly wake up NVM on first use
 nvm()  { lazy_nvm; nvm "$@"; }
-node() { lazy_nvm; node "$@"; }
-npm()  { lazy_nvm; npm "$@"; }
-npx()  { lazy_nvm; npx "$@"; }
-
 
 # -----------------------------------------------------------------------------
 # CONDA (anaconda + miniconda)
