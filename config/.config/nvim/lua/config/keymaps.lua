@@ -47,7 +47,9 @@ vim.keymap.set("i", "<A-L>", "<C-t>", { noremap = true, silent = true, desc = "I
 -- Line navigation
 vim.keymap.set({ "n", "v" }, "<Find>", "^", { noremap = true, desc = "Go to beginning of line" })
 vim.keymap.set({ "n", "v" }, "<Select>", "$", { noremap = true, desc = "Go to end of line" })
-vim.keymap.set({ "n", "v" }, "alt+q", "^", { noremap = true, desc = "Go to beginning of line" })
+
+-- Visual block (Ctrl-v is paste in Windows Terminal, Ctrl-q closes the window)
+vim.keymap.set({ "n", "v" }, "<A-v>", "<C-v>", { noremap = true, desc = "Visual block mode" })
 
 -- Clipboard
 vim.keymap.set({ "n", "v" }, "<leader>y", '"+y', { desc = "Yank to clipboard" })
@@ -125,11 +127,6 @@ vim.keymap.set("v", "<A-L>", ">gv", { noremap = true, silent = true, desc = "Ind
 
 -- Clipboard
 vim.keymap.set("n", "<leader>Y", '"+Y', { desc = "Yank line to clipboard" })
-
--- Buffer navigation
-vim.keymap.set("n", "<A-,>", ":bprevious<CR>", { noremap = true, silent = true, desc = "Go to previous buffer" })
-vim.keymap.set("n", "<A-.>", ":bnext<CR>", { noremap = true, silent = true, desc = "Go to next buffer" })
-vim.keymap.set("n", "<A-q>", ":bdelete<CR>", { noremap = true, silent = true, desc = "Delete current buffer" })
 
 -- Aerial
 vim.keymap.set("n", "{", "<cmd>AerialPrev<CR>", { buffer = bufnr, desc = "Go to previous symbol in Aerial" })
