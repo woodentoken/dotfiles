@@ -5,7 +5,7 @@ if [ -x /usr/bin/dircolors ]; then
   _dc_cache="${XDG_CACHE_HOME:-$HOME/.cache}/dircolors-${TERM:-dumb}.sh"
   if [ ! -s "$_dc_cache" ] || [ /usr/bin/dircolors -nt "$_dc_cache" ] || [ ~/.dircolors -nt "$_dc_cache" ]; then
     mkdir -p "${_dc_cache%/*}"
-    { test -r ~/.dircolors && dircolors -b ~/.dircolors || dircolors -b; } >| "$_dc_cache"
+    { test -r ~/.dircolors && dircolors -b ~/.dircolors || dircolors -b; } >|"$_dc_cache"
   fi
   . "$_dc_cache"
   unset _dc_cache
@@ -96,17 +96,16 @@ alias lc="ls -C"
 
 # MY STUFF
 alias asb='cd /home/${USER}/anaconda3/envs/Stab_base/lib/python3.8/site-packages/aerosandbox/geometry/airfoil/airfoil_database/'
-alias dt='cd ~/dotfiles && tr -a'
-alias dtc='cd ~/dotfiles/config/.config && tr -a'
-alias dtf='cd ~/dotfiles/fzf && tr -a'
-alias dtg='cd ~/dotfiles/git && tr -a'
-alias dti='cd ~/dotfiles/images && tr -a'
-alias dtn='cd ~/dotfiles/config/.config/nvim/lua && tr -a'
-alias dtp='cd ~/dotfiles/profile && tr -a'
-alias dtt='cd ~/dotfiles/tmux && tr -a'
-alias dtv='cd ~/dotfiles/vim && tr -a'
-alias dtz='cd ~/dotfiles/zsh && tr -a'
-alias asb='cd /home/${USER}/anaconda3/envs/Stab_base/lib/python3.8/site-packages/aerosandbox/geometry/airfoil/airfoil_database/'
+alias dt='cd ~/dotfiles && tree -d'
+alias dtc='cd ~/dotfiles/config/.config && tree -L 1 -a'
+alias dtf='cd ~/dotfiles/fzf && tree -L 1-a'
+alias dtg='cd ~/dotfiles/git && tree -L 1 -a'
+alias dti='cd ~/dotfiles/images && tree -L 1 -a'
+alias dtn='cd ~/dotfiles/config/.config/nvim/lua && tree -L 1 -a'
+alias dtp='cd ~/dotfiles/profile && tree -L 1 -a'
+alias dtt='cd ~/dotfiles/tmux && tree -L 1 -a'
+alias dtv='cd ~/dotfiles/vim && tree -L 1 -a'
+alias dtz='cd ~/dotfiles/zsh && tree -L 1 -a'
 
 # PROJECT SPECIFIC ALIASES
 alias dc='if [[ -d ~/documents ]]; then cd ~/documents; else cd ~/Documents; fi'
@@ -131,11 +130,11 @@ alias sclip='xclip -selection c -o'
 # TREE
 alias tree='tree -F --dirsfirst'
 alias te='tree -L 2'
-alias tr1='tree -L 1'
-alias tr1='tree -L 1'
-alias tr2='tree -L 2'
-alias tr3='tree -L 3'
-alias tr4='tree -L 4'
+alias te1='tree -L 1'
+alias te1='tree -L 1'
+alias te2='tree -L 2'
+alias te3='tree -L 3'
+alias te4='tree -L 4'
 
 # TYPOS
 alias xs='cd'
@@ -221,10 +220,10 @@ alias ggh='history | grep'
 # -----------------------------------------------------------------------------
 alias ci='conda info --envs'
 # create environment named after current directory
-condae () {
+condae() {
   cur_dir=$(basename "$PWD")
   conda create -n $cur_dir
-  echo "$cur_dir" >> .conda_config
+  echo "$cur_dir" >>.conda_config
 }
 alias coa='conda activate'
 alias cod='conda deactivate'
@@ -255,10 +254,10 @@ alias vei='lssitepackages'
 # DIRECTORIES
 # -----------------------------------------------------------------------------
 # create a directory and cd into it
-take () {
+take() {
   mkdir $1 && cd $1
 }
-alias rd=rmdir    # only removes empty directories
+alias rd=rmdir # only removes empty directories
 alias md='mkdir -p'
 alias td='take'
 
