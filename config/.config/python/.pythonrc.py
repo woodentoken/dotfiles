@@ -1,5 +1,7 @@
 # ~/.pythonrc.py
-print("loaded pythonrc")
+import os
+
+print(f"loaded pythonrc from {os.path.abspath(__file__)}")
 
 try:
     import numpy as np
@@ -27,4 +29,5 @@ except ImportError:
 try:
     from rich import print
 except ImportError:
+    print("rich not installed, using default print function")
     pass
