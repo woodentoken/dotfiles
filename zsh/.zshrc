@@ -81,6 +81,8 @@ export COLORTERM=truecolor
 
 # Windows PATH is stripped in .zshenv; keep the one Windows tool that's used
 [[ -n $WSL_DISTRO_NAME ]] && alias explorer.exe=/mnt/c/WINDOWS/explorer.exe
+# /usr/lib/wsl/lib is dropped from PATH in .zshenv (only present on NVIDIA hosts)
+[[ -n $WSL_DISTRO_NAME ]] && nvidia-smi() { /usr/lib/wsl/lib/nvidia-smi "$@" }
 
 # -----------------------------------------------------------------------------
 # NVM (Lazy Loaded)
@@ -221,4 +223,3 @@ fi
 # Sourced last: deja wraps every ZLE widget and must load after anything that
 # defines one.
 source ~/.zshrc.plugins
-export PATH="$HOME/.local/dart-sass:$PATH"
