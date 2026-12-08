@@ -64,10 +64,6 @@ vim.keymap.set({ "n", "v" }, "<leader>mm", "<cmd>FzfLua marks<CR>", { desc = "Di
 vim.keymap.set({ "n", "v" }, "<leader>gg", "<cmd>FzfLua live_grep<CR>", { desc = "Live grep" })
 vim.keymap.set({ "n", "v" }, "<leader>oo", "<cmd>FzfLua oldfiles<CR>", { noremap = true, desc = "Recent files" })
 
--- Neotree
-vim.keymap.set({ "n", "v" }, "<leader>e", "<cmd>Neotree toggle left<CR>", { desc = "Toggle Neotree Explorer" })
-vim.keymap.set({ "n", "v" }, "<leader>b", "<cmd>Neotree toggle buffers right<CR>", { desc = "Toggle Neotree Buffers" })
-
 -- Aerial
 vim.keymap.set({ "n", "v" }, "<leader>aa", "<cmd>AerialToggle<CR>", { desc = "Toggle Aerial window" })
 vim.keymap.set(
