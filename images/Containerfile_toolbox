@@ -3,7 +3,7 @@
 # Fedora toolbox image matching the host release, so Neovim and anything compiled
 # here (cargo tools, treesitter parsers) also runs on the host via the shared home.
 # Keep the tag in sync with the host Containerfile.
-FROM registry.fedoraproject.org/fedora-toolbox:44
+FROM registry.fedoraproject.org/fedora-toolbox:45
 
 RUN dnf install -y \
       # Same shell & everyday tools as the host
