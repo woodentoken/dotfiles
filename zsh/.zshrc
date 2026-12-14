@@ -16,13 +16,19 @@
 # -----------------------------------------------------------------------------
 # SESSION MANAGEMENT
 # -----------------------------------------------------------------------------
-# Auto-attach or create a zellij session. Runs first so the outer terminal shell
-# doesn't load the full config only to host zellij (each pane loads its own).
-# Once zellij exits or detaches cleanly, the shell exits and closes the terminal;
-# if zellij fails, this shell carries on loading below as a fallback.
-# Skipped over SSH, in VS Code's integrated terminal, or when NO_ZELLIJ is set.
-if [[ -z "$ZELLIJ" && -z "$NO_ZELLIJ" && -z "$SSH_TTY" && "$TERM_PROGRAM" != "vscode" ]] && (( $+commands[zellij] )); then
-  zellij attach -c dev && exit
+# Auto-attach or create a "dev" multiplexer session: tmux on WSL (zellij crashes
+# there), zellij on native Linux. Runs first so the outer terminal shell doesn't
+# load the full config only to host the multiplexer (each pane loads its own).
+# Once it exits or detaches cleanly, the shell exits and closes the terminal;
+# if it fails, this shell carries on loading below as a fallback.
+# Skipped inside either multiplexer, over SSH, in VS Code's integrated terminal,
+# or when NO_MUX (or the older NO_ZELLIJ) is set.
+if [[ -z "$TMUX$ZELLIJ$NO_MUX$NO_ZELLIJ$SSH_TTY" && "$TERM_PROGRAM" != "vscode" ]]; then
+  if [[ -n $WSL_DISTRO_NAME ]]; then
+    (( $+commands[tmux] )) && tmux new-session -A -s dev && exit
+  else
+    (( $+commands[zellij] )) && zellij attach -c dev && exit
+  fi
   # restart the startup timer so the report covers only the rest of the load
   _zsh_startup_t0=$EPOCHREALTIME
 fi
