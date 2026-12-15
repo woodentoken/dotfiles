@@ -73,13 +73,6 @@ _cached_source() {
   source $cache
 }
 
-# link ghostty correctly when inside a toolbox
-if [[ -n $GHOSTTY_RESOURCES_DIR ]]; then
-  for d in "$GHOSTTY_RESOURCES_DIR" "/run/host$GHOSTTY_RESOURCES_DIR"; do
-    [[ -r $d/shell-integration/zsh/ghostty-integration ]] && source $d/shell-integration/zsh/ghostty-integration && break
-  done
-fi
-
 # -----------------------------------------------------------------------------
 # TERMINAL
 # -----------------------------------------------------------------------------

@@ -16,7 +16,6 @@ config/.config/*
 config/.config/nvim/lazy-lock.json
 
 # unignore these folders under the config directory
-!config/.config/ghostty
 !config/.config/kitty
 !config/.config/lazygit
 !config/.config/neofetch
