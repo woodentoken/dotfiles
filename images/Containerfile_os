@@ -53,7 +53,7 @@ RUN --mount=type=cache,target=/var/cache/libdnf5 \
       onedrive \
       ripgrep \
       stow \
-      tealdeer \
+      tldr \
       tmux \
       tree \
       unzip \
